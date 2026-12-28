@@ -1194,10 +1194,13 @@ export default {
       }
       this.cargando = true
       try {
+        // URL de redirección compatible con localhost y GitHub Pages (/KioscoCoop/)
+        const emailRedirectTo = new URL(import.meta.env.BASE_URL, window.location.origin).href
         const { data, error } = await supabase.auth.signUp({
           email: this.authForm.email.trim(),
           password: this.authForm.password,
           options: {
+            emailRedirectTo,
             data: { nombre: this.authForm.nombre.trim(), curso: this.authForm.curso.trim() }
           }
         })
